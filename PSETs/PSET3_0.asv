@@ -1,0 +1,30 @@
+% @ElectroGeek255
+% MATLAB Geek Bootcamp - Week 3
+% ProblemSet 3
+% Task 0 - Bitcoin Price - Last Year
+clear; clc;
+
+data = readtable("BTC_USD.csv");
+
+date  = data.Date;
+price = data.Close;
+
+plot(date, price)
+
+xlabel("Date")
+ylabel("Bitcoin Price (USD)")
+title("Bitcoin Price - Last Year")
+grid on
+
+avgPrice = mean(price);
+maxPrice = max(price);
+minPrice = min(price);
+
+hold on;
+yline(avgPrice, 'y--')
+yline(maxPrice, 'g--')
+yline(minPrice, 'r--')
+
+fprintf("Average price: $%.2f\n", avgPrice)
+fprintf("Maximum price: $%.2f\n", maxPrice)
+fprintf("Minimum price: $%.2f\n", minPrice)
